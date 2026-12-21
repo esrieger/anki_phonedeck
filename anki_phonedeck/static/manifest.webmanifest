@@ -1,0 +1,12 @@
+{
+  "name": "Anki Phonedeck",
+  "short_name": "Phonedeck",
+  "description": "Review your Anki decks from your phone.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14161a",
+  "theme_color": "#14161a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

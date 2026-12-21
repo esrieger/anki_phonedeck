@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anki-phonedeck"
+version = "0.2.0"
+description = "Review your Anki decks from a phone browser, via AnkiConnect."
+readme = "readme.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+anki-phonedeck = "anki_phonedeck.server:main"
+
+[tool.setuptools]
+packages = ["anki_phonedeck"]
+
+[tool.setuptools.package-data]
+anki_phonedeck = ["static/*"]

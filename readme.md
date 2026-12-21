@@ -1,32 +1,65 @@
 # Anki Phonedeck
 
-## About
+Review your Anki decks from your phone's browser, with no AnkiConnect exposure, no sync account and no Apache.
 
-Allows anki decks on a computer to be accessed via a web page provided the accessing device has access to the local network (e.g. via VPN). This allows the Anki where decks are stored to be accessed without registering an account or dealing with synchronization issues.
+A small Python server runs next to Anki, serves a mobile-friendly web page, and forwards a short allow-list of actions to [AnkiConnect](https://github.com/FooSoft/anki-connect) on `localhost`. Your phone only needs network access to the computer (same Wi-Fi, or a VPN).
 
-## Prerequisites
+## Features
 
-1. Initial setup and test only verified on Ubuntu
-1. Apache2
-1. Anki installation
-1. [AnkiConnect](https://github.com/FooSoft/anki-connect)
+- Responsive, touch-friendly UI with light and dark themes
+- Deck list with new / learning / review counts
+- Review cards with Again / Hard / Good / Easy, plus Undo
+- Card images and `[sound:...]` audio
+- Keyboard shortcuts: `Space` show answer (or Good), `1`–`4` answer, `U` undo, `Esc` back
+- Optional password; "Add to Home Screen" support
 
-## Setup
+## Install
 
-1. Install apache with `sudo apt install apache2`
-1. Change "/var/www" of apache in sites-available/\* files to this git directory path.
-1. Change "/var/www" in apache2.conf as well to this git directory path.
-1. Restart apache with `sudo systemctl restart apache2`
-1. For AnkiConnect, configure the following:
-    1. Set the `webBindAddress` to `"0.0.0.0"`
-    1. Set the `webBindPort` to `8765`
-    1. Set the `webCorsOriginList` to `"*"`
-1. For setup of the web page, update `anki_url` in _form\_handler.js_ to the IP address of the device hosting the web page.
+Requires Python 3.8+, Anki with the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on (code `2055492159`). The server has no other dependencies.
 
-## Disclaimer
+```sh
+pipx install git+https://github.com/esrieger/anki_phonedeck
+# or, from a clone:
+pipx install .
+```
 
-I am an embedded C/C++ engineer and JS and web development is a foreign world to me. There's probably a better way to do this but it works for what I want it to do.
+AnkiConnect needs no configuration changes: its default of `127.0.0.1:8765` is what Phonedeck uses.
 
-## Demo
+## Run
 
-https://user-images.githubusercontent.com/52107791/188322150-27f80499-3d8d-4a3f-b893-429290c7e0ec.mov
+Start Anki, then:
+
+```sh
+anki-phonedeck
+```
+
+It prints an address like `http://192.168.0.10:8000/`. Open it on your phone.
+
+| Option | Default | |
+| --- | --- | --- |
+| `--host` | `0.0.0.0` | Address to bind. Use `127.0.0.1` for this computer only. |
+| `--port` | `8000` | Port to listen on. |
+| `--anki-url` | `http://127.0.0.1:8765` | Where AnkiConnect is. |
+| `--password` | none | Require a password (any username). Also `ANKI_PHONEDECK_PASSWORD`. |
+| `-v` | | Log every request. |
+
+## Security
+
+- Only these AnkiConnect actions are forwarded: `deckNamesAndIds`, `getDeckStats`, `guiDeckReview`, `guiCurrentCard`, `guiShowAnswer`, `guiAnswerCard`, `guiUndo`, `version` (plus media fetches). Nothing can delete or edit your collection.
+- Anyone who can reach the server can review your cards. Use `--password`, a VPN or a firewall. The password uses HTTP Basic auth over plain HTTP, so it is only protected on a network you trust.
+
+## Notes
+
+- Reviewing drives Anki's own review screen, so Anki must stay open, and the card shown on your phone is the one Anki is showing.
+- Browsers only run service workers over HTTPS, so there is no offline mode.
+
+## Development
+
+```sh
+python -m anki_phonedeck -v
+python -m unittest discover -s tests
+```
+
+## License
+
+BSD 3-Clause, see [LICENSE](LICENSE).

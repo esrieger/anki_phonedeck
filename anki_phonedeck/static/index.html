@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14161a">
+  <title>Anki Phonedeck</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="back" class="icon-btn" aria-label="Back to decks" hidden>&#8592;</button>
+    <h1 id="title">Anki Phonedeck</h1>
+    <button id="undo" class="icon-btn" aria-label="Undo last answer" title="Undo (U)" hidden>&#8630;</button>
+    <button id="refresh" class="icon-btn" aria-label="Refresh" title="Refresh">&#8635;</button>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden>
+    <span id="banner-text"></span>
+    <button id="banner-retry" class="link-btn">Retry</button>
+  </div>
+
+  <main>
+    <section id="view-decks" aria-label="Decks">
+      <ul id="deck-list" class="deck-list"></ul>
+      <p id="decks-empty" class="muted center" hidden>No decks found.</p>
+    </section>
+
+    <section id="view-review" aria-label="Review" hidden>
+      <div id="review-stats" class="stats-row"></div>
+      <div id="card" class="card-host"></div>
+      <div id="done" class="done" hidden>
+        <div class="done-mark">&#10003;</div>
+        <h2>All done for now</h2>
+        <p class="muted">No more cards due in this deck.</p>
+        <button id="done-back" class="btn">Back to decks</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="actions" class="actions" hidden></nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
