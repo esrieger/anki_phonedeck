@@ -83,7 +83,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   font-size: 1.4rem;
   line-height: 1;
 }
-.icon-btn:hover, .icon-btn:active { background: var(--bg); }
+.icon-btn:active { background: var(--bg); }
+@media (hover: hover) { .icon-btn:hover { background: var(--bg); } }
 /* Keeps the title centered when the back button is hidden. */
 .topbar::before { content: ""; width: 44px; order: -1; }
 .topbar:has(#back:not([hidden]))::before { display: none; }
@@ -133,7 +134,7 @@ main {
   border-radius: var(--radius);
   transition: transform 0.08s, border-color 0.15s;
 }
-.deck:hover { border-color: var(--accent); }
+@media (hover: hover) { .deck:hover { border-color: var(--accent); } }
 .deck:active { transform: scale(0.985); }
 .deck-name { flex: 1; min-width: 0; }
 .deck-name b { display: block; font-weight: 600; overflow-wrap: anywhere; }
