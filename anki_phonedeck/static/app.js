@@ -233,7 +233,7 @@ function renderActions() {
   els.actions.replaceChildren(...eases.map((ease, i) =>
     h('button', { class: `btn ease ${EASE_CLASSES[names[i]] || ''}`, onclick: () => answer(ease) },
       h('span', {}, names[i]),
-      h('small', {}, labels[i] || ''))));
+      h('small', {}, (labels[i] || '').replace(/[\u2066-\u2069]/g, '')))));
 }
 
 function showAnswer() {
